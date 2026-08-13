@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ur-PK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Management Software</title>
+    <link rel="stylesheet" href="./css/main.css">
+    <link rel="stylesheet" href="./css/dashboard.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+</head>
+<body>
+    <div id="app" class="app-container">
+        <!-- Navigation Sidebar -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-section">
+                    <img id="companyLogo" src="./assets/logo.png" alt="Company Logo" class="company-logo">
+                    <h1 id="companyName">Business Software</h1>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-item" data-module="dashboard">
+                    <span class="icon">📊</span>
+                    <span class="label">Dashboard</span>
+                </div>
+
+                <!-- SALES Menu -->
+                <div class="menu-group">
+                    <div class="menu-toggle" data-group="sales">
+                        <span class="icon">🛒</span>
+                        <span class="label">Sales</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="submenu" id="sales-submenu">
+                        <div class="menu-item" data-module="new-sale">New Sale</div>
+                        <div class="menu-item" data-module="sales-list">Sales List</div>
+                        <div class="menu-item" data-module="sale-return">Sale Return</div>
+                        <div class="menu-item" data-module="sales-reports">Sales Reports</div>
+                    </div>
+                </div>
+
+                <!-- PURCHASE Menu -->
+                <div class="menu-group">
+                    <div class="menu-toggle" data-group="purchase">
+                        <span class="icon">📦</span>
+                        <span class="label">Purchase</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="submenu" id="purchase-submenu">
+                        <div class="menu-item" data-module="new-purchase">New Purchase</div>
+                        <div class="menu-item" data-module="purchase-list">Purchase List</div>
+                        <div class="menu-item" data-module="purchase-return">Purchase Return</div>
+                        <div class="menu-item" data-module="purchase-reports">Purchase Reports</div>
+                    </div>
+                </div>
+
+                <!-- INVENTORY Menu -->
+                <div class="menu-group">
+                    <div class="menu-toggle" data-group="inventory">
+                        <span class="icon">📚</span>
+                        <span class="label">Inventory</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="submenu" id="inventory-submenu">
+                        <div class="menu-item" data-module="products">Products</div>
+                        <div class="menu-item" data-module="stock">Current Stock</div>
+                        <div class="menu-item" data-module="stock-ledger">Stock Ledger</div>
+                        <div class="menu-item" data-module="batches">Batches</div>
+                        <div class="menu-item" data-module="expiry-items">Expiry Items</div>
+                    </div>
+                </div>
+
+                <!-- CUSTOMERS Menu -->
+                <div class="menu-group">
+                    <div class="menu-toggle" data-group="customers">
+                        <span class="icon">👥</span>
+                        <span class="label">Customers</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="submenu" id="customers-submenu">
+                        <div class="menu-item" data-module="customer-list">Customer List</div>
+                        <div class="menu-item" data-module="new-customer">New Customer</div>
+                        <div class="menu-item" data-module="customer-ledger">Customer Ledger</div>
+                        <div class="menu-item" data-module="receivables">Receivables</div>
+                    </div>
+                </div>
+
+                <!-- SUPPLIERS Menu -->
+                <div class="menu-group">
+                    <div class="menu-toggle" data-group="suppliers">
+                        <span class="icon">🏢</span>
+                        <span class="label">Suppliers</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="submenu" id="suppliers-submenu">
+                        <div class="menu-item" data-module="supplier-list">Supplier List</div>
+                        <div class="menu-item" data-module="new-supplier">New Supplier</div>
+                        <div class="menu-item" data-module="supplier-ledger">Supplier Ledger</div>
+                        <div class="menu-item" data-module="payables">Payables</div>
+                    </div>
+                </div>
+
+                <!-- ACCOUNTS Menu -->
+                <div class="menu-group">
+                    <div class="menu-toggle" data-group="accounts">
+                        <span class="icon">💰</span>
+                        <span class="label">Accounts</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="submenu" id="accounts-submenu">
+                        <div class="menu-item" data-module="cash-book">Cash Book</div>
+                        <div class="menu-item" data-module="bank-book">Bank Book</div>
+                        <div class="menu-item" data-module="expenses">Expenses</div>
+                        <div class="menu-item" data-module="profit-loss">Profit & Loss</div>
+                    </div>
+                </div>
+
+                <!-- REPORTS Menu -->
+                <div class="menu-group">
+                    <div class="menu-toggle" data-group="reports">
+                        <span class="icon">📋</span>
+                        <span class="label">Reports</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="submenu" id="reports-submenu">
+                        <div class="menu-item" data-module="sales-report">Sales Report</div>
+                        <div class="menu-item" data-module="purchase-report">Purchase Report</div>
+                        <div class="menu-item" data-module="stock-report">Stock Report</div>
+                        <div class="menu-item" data-module="customer-report">Customer Report</div>
+                        <div class="menu-item" data-module="supplier-report">Supplier Report</div>
+                    </div>
+                </div>
+
+                <!-- SETTINGS Menu -->
+                <div class="menu-group">
+                    <div class="menu-toggle" data-group="settings">
+                        <span class="icon">⚙️</span>
+                        <span class="label">Settings</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="submenu" id="settings-submenu">
+                        <div class="menu-item" data-module="company-settings">Company Settings</div>
+                        <div class="menu-item" data-module="users">Users</div>
+                        <div class="menu-item" data-module="backup">Backup</div>
+                        <div class="menu-item" data-module="audit-logs">Audit Logs</div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <h2 id="pageTitle">Dashboard</h2>
+                </div>
+                <div class="header-right">
+                    <div class="search-bar">
+                        <input type="text" id="searchInput" placeholder="Search..." class="search-input">
+                        <button class="search-btn">🔍</button>
+                    </div>
+                    <div class="user-menu">
+                        <span id="userName" class="user-name">Admin</span>
+                        <img id="userAvatar" src="./assets/avatar.png" alt="User" class="user-avatar">
+                        <div class="dropdown-menu">
+                            <a href="#" data-module="profile">Profile</a>
+                            <a href="#" data-module="settings">Settings</a>
+                            <a href="#" id="logoutBtn">Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <!-- Notifications -->
+                <div id="notificationContainer" class="notification-container"></div>
+
+                <!-- Page Content -->
+                <div id="pageContent" class="page-content">
+                    <!-- Dashboard will load here -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Container -->
+    <div id="modalContainer" class="modal-container"></div>
+
+    <!-- Scripts -->
+    <script src="./js/utils.js"></script>
+    <script src="./js/api.js"></script>
+    <script src="./js/components.js"></script>
+    <script src="./js/dashboard.js"></script>
+    <script src="./js/sales.js"></script>
+    <script src="./js/purchase.js"></script>
+    <script src="./js/inventory.js"></script>
+    <script src="./js/customers.js"></script>
+    <script src="./js/suppliers.js"></script>
+    <script src="./js/reports.js"></script>
+    <script src="./js/app.js"></script>
+</body>
+</html>
