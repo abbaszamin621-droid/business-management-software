@@ -1,0 +1,73 @@
+{
+  "name": "business-management-software",
+  "version": "1.0.0",
+  "description": "Professional Business Management Software - Universal ERP for all businesses",
+  "main": "src/main.js",
+  "homepage": "./",
+  "author": "Professional Business Solutions",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "electron-builder",
+    "build:win": "electron-builder --win --publish never",
+    "build:installer": "node scripts/build-installer.js",
+    "test": "jest",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "electron-squirrel-startup": "^1.1.0",
+    "sqlite3": "^5.1.6",
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "body-parser": "^1.20.2",
+    "multer": "^1.4.5-lts.1",
+    "pdfkit": "^0.13.0",
+    "xlsx": "^0.18.5",
+    "csv-parser": "^3.0.0",
+    "bwip-js": "^3.2.0",
+    "bcrypt": "^5.1.0",
+    "jsonwebtoken": "^9.0.0",
+    "dotenv": "^16.0.3",
+    "uuid": "^9.0.0",
+    "moment": "^2.29.4",
+    "lodash": "^4.17.21"
+  },
+  "devDependencies": {
+    "electron": "^latest",
+    "electron-builder": "^24.1.1",
+    "electron-wix-msi": "^4.1.1",
+    "jest": "^29.5.0",
+    "@playwright/test": "^1.35.0",
+    "electron-reload": "^2.0.0-alpha.1"
+  },
+  "build": {
+    "appId": "com.businesssoftware.app",
+    "productName": "Business Management Software",
+    "files": [
+      "src/**/*",
+      "database/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "certificateFile": null,
+      "certificatePassword": null
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Business Management Software"
+    }
+  }
+}
